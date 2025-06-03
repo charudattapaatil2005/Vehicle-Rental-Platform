@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Owner Dashboard - MetroRide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        button {
+            padding: 6px 12px;
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Owner Dashboard - All Bookings</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Bike</th>
+                <th>Date</th>
+                <th>User Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Location</th>
+                <th>Payment</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="booking-body">
+            <!-- Bookings will load here -->
+        </tbody>
+    </table>
+
+    <script>
+        async function fetchBookings() {
+            try {
+                const response = await fetch('http://localhost:3000/all-bookings');
+                if (!response.ok) throw new Error('Network response was not ok');
+
+                const bookings = await response.json();
+
+                const tbody = document.getElementById('booking-body');
+                tbody.innerHTML = '';
+
+                bookings.forEach(booking => {
+                    // Use booking_date instead of booked_date
+                    const dateStr = booking.booking_date ? booking.booking_date.split('T')[0] : '';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${booking.id}</td>
+                        <td>${booking.bike_name}</td>
+                        <td>${dateStr}</td>
+                        <td>${booking.user_name || ''}</td>
+                        <td>${booking.user_email}</td>
+                        <td>${booking.user_phone || ''}</td>
+                        <td>${booking.location || ''}</td>
+                        <td>${booking.payment_method || ''}</td>
+                        <td><button onclick="cancelBooking(${booking.id})">Cancel</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                alert('Failed to load bookings. Please try again.');
+                console.error(err);
+            }
+        }
+
+        async function cancelBooking(bookingId) {
+            if (!confirm('Are you sure you want to cancel this booking?')) return;
+
+            try {
+                const response = await fetch('http://localhost:3000/cancel-booking', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ bookingId })
+                });
+
+                const result = await response.json();
+
+                alert(result.message);
+                fetchBookings();
+            } catch (err) {
+                alert('Failed to cancel booking. Please try again.');
+                console.error(err);
+            }
+        }
+
+        // Load bookings on page load
+        fetchBookings();
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MetroRide - Contact</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Scroll Reveal -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="brand">
+      <h1>Metro<b class="accent"> Ride</b></h1>
+    </a>
+    <div class="menu">
+      <div class="btn"><i class="fas fa-times close-btn"></i></div>
+      <a href="index.html">Home</a>
+      <a href="collection.html">Bike</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#testimonials">Review</a>
+      <a href="help.html">Help & Support</a>
+    </div>
+    <button class="btn-2" onclick="window.location.href='contact.html'">Get started</button>
+    <div class="btn"><i class="fas fa-bars menu-btn"></i></div>
+  </nav>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <h1>Get in Touch for Your Dream Ride!</h1>
+    <p>Have questions or need assistance? Our team is here to help you find the perfect bike for your adventure.</p>
+
+    <form action="http://localhost:3000/submit" method="POST">
+      <div class="car-select">
+        <!-- Location -->
+        <div class="car-select-item">
+          <label for="location">Location:</label>
+          <select name="location" class="car-select-input" id="location" required>
+            <option value="">Select Location</option>
+            <option value="Maharashtra(Dhule)">Maharashtra(Dhule)</option>
+          </select>
+        </div>
+
+        <!-- Bike Selection -->
+        <div class="car-select-item">
+          <label for="car-type">Bike to rent:</label>
+          <select name="car-type" class="car-select-input" id="car-type" required>
+            <option value="">Select Bike</option>
+            <option value="PLATINA">PLATINA</option>
+            <option value="PULSAR - 220">PULSAR - 220</option>
+            <option value="PULSAR - 150">PULSAR - 150</option>
+            <option value="SPLENDER">SPLENDER</option>
+            <option value="CT - 100">CT - 100</option>
+            <option value="DISCOVER">DISCOVER</option>
+            <option value="ELECTRIC SCOOTY">ELECTRIC SCOOTY</option>
+            <option value="CHETAK">CHETAK</option>
+            <option value="OLA">OLA</option>
+            <option value="JOY">JOY</option>
+            <option value="SCOOTY">SCOOTY</option>
+            <option value="PLASURE">PLASURE</option>
+            <option value="ACCESS">ACCESS</option>
+            <option value="ACTIVA">ACTIVA</option>
+          </select>
+        </div>
+
+        <!-- Date -->
+        <div class="car-select-item">
+          <label for="date">Date:</label>
+          <input type="date" id="date" name="date" class="car-select-input" required />
+        </div>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="contact-form">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="tel" name="phone" placeholder="Phone" required />
+
+        <!-- Payment Section -->
+        <div class="payment-section">
+          <label for="payment-method">Payment Method:</label>
+          <select id="payment-method" name="payment_method" class="car-select-input" required>
+            <option value="">-- Select Payment Method --</option>
+            <option value="UPI">UPI</option>
+            <option value="Google Pay">Google Pay</option>
+            <option value="PhonePe">PhonePe</option>
+            <option value="Paytm">Paytm</option>
+          </select>
+
+          <div class="advance-info">
+            <p><strong>Advance Payment: ₹100</strong></p>
+            <p>Please scan the QR code below and pay ₹100. Then enter your transaction ID below.</p>
+            <img src="upi-qr.png" alt="Scan UPI QR Code" width="200" height="200" />
+            <input type="hidden" name="advance_payment" value="100" />
+          </div>
+
+          <label for="upi_txn">Enter UPI Transaction ID:</label>
+          <input type="text" id="upi_txn" name="upi_txn" placeholder="e.g. 1234567890@upi" required />
+        </div>
+
+        <button type="submit" class="btn-2">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="contact-footer">
+    <div class="callout">
+      <h2>Let's drive with MetroRide Today!</h2>
+      <p class="callout-description">
+        Need assistance or ready to reserve your wheels? Contact us now for prompt service and effortless booking!
+      </p>
+      <div class="callout-buttons">
+        <button class="btn-2 btn-callout" onclick="window.location.href='collection.html'">
+          <p>Check Our Bike</p>
+          <i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+        <button class="btn-2 btn-callout btn-callout-black" onclick="window.location.href='contact.html'">
+          <p>Book Now</p>
+          <i class="fa-solid fa-phone"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="/" class="footer-brand">Metro<b class="accent">Ride</b></a>
+      <div class="socials">
+        <a href="/" class="social-item"><i class="fa-brands fa-facebook"></i></a>
+        <a href="/" class="social-item"><i class="fa-brands fa-instagram"></i></a>
+        <a href="/" class="social-item"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="/" class="social-item"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS to Block Booked Dates -->
+  <script>
+    const dateInput = document.getElementById('date');
+    const bikeSelect = document.getElementById('car-type');
+
+    function setMinDate() {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    }
+
+    async function loadBookedDates(bikeName) {
+      try {
+        const res = await fetch(`http://localhost:3000/booked-dates/${encodeURIComponent(bikeName)}`);
+        const data = await res.json();
+        const booked = data.bookedDates || [];
+
+        dateInput.oninput = () => {
+          if (booked.includes(dateInput.value)) {
+            alert('This date is already booked. Please select another date.');
+            dateInput.value = '';
+          }
+        };
+      } catch (err) {
+        console.error('Failed to load booked dates:', err);
+      }
+    }
+
+    bikeSelect.addEventListener('change', () => {
+      const selectedBike = bikeSelect.value;
+      if (selectedBike) {
+        loadBookedDates(selectedBike);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setMinDate();
+      if (bikeSelect.value) {
+        loadBookedDates(bikeSelect.value);
+      }
+    });
+  </script>
+</body>
+</html>
